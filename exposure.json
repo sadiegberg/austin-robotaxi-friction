@@ -1,0 +1,29 @@
+{
+  "waymoMiles": {
+    "note": "Cumulative rider-only (no human at the wheel) miles in Austin, millions, through the end of each quarter. Waymo counted by Austin depot until 2025-Q3 and by Travis County after.",
+    "source": "https://waymo.com/safety/impact/",
+    "cumulative": {"2024-3": 0.124, "2024-4": 0.555, "2025-1": 1.403, "2025-2": 3.225, "2025-3": 6.337,
+                   "2025-4": 10.722, "2026-1": 15.789, "2026-2": 21.064, "2026-3": 26.911}
+  },
+  "teslaMiles": {
+    "note": "Cumulative Austin miles with no safety monitor aboard, by week. Each date is the Monday the week starts; the total runs through that Sunday.",
+    "source": "https://www.tesla.com/robotaxi/safety",
+    "weeks": [["2026-01-01",0],["2026-01-19",235],["2026-01-26",599],["2026-02-02",825],["2026-02-09",1197],["2026-02-16",1235],["2026-02-23",1355],["2026-03-02",1398],["2026-03-09",1512],["2026-03-16",1770],["2026-03-23",3532],["2026-03-30",6235],["2026-04-06",10251],["2026-04-13",15901],["2026-04-20",21727],["2026-04-27",29997],["2026-05-04",38585],["2026-05-11",50448],["2026-05-18",64063],["2026-05-25",76847],["2026-06-01",88937],["2026-06-08",101277],["2026-06-15",116013],["2026-06-22",129706],["2026-06-29",148455],["2026-07-06",165782],["2026-07-13",178259],["2026-07-20",193336],["2026-07-27",214927],["2026-08-03",256953],["2026-08-10",318408],["2026-08-17",392117],["2026-08-24",475165],["2026-08-31",603842],["2026-09-07",742131],["2026-09-14",898653],["2026-09-21",1088366],["2026-09-28",1343467],["2026-10-05",1680215],["2026-10-12",2118015]]
+  },
+  "austinFleet": {
+    "period": {"name": "October to December 2026", "from": "2026-10-01", "to": "2026-12-31"},
+    "Waymo": {"low": 300, "high": 300, "text": "300", "asOf": "April 2026",
+              "label": "Axios Austin", "source": "https://www.axios.com/local/austin/2026/04/28/waymo-austin-future-freeway"},
+    "Tesla": {"low": 743, "high": 1594, "text": "743 to 1,594", "asOf": "Nov to Dec 2026",
+              "label": "Robotaxi Tracker", "source": "https://robotaxitracker.com/cities/austin"}
+  },
+  "texasFleet": {
+    "note": "Vehicles on each company's Texas driverless authorization, statewide.",
+    "source": "https://www.txdmv.gov/AVprogram",
+    "dates": ["2026-10-29", "2026-11-16", "2026-12-01", "2026-12-14"],
+    "Tesla": [1080, 1306, 1841, 2295],
+    "Waymo": [1259, 1321, 1458, 1535],
+    "Avride": [344, 344, 344, 344],
+    "Zoox": [63, 63, 85, 85]
+  }
+}

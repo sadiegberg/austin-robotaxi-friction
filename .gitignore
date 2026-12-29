@@ -1,0 +1,7 @@
+snapshots/
+to_review.json
+reviews.json
+
+.vercel/
+.DS_Store
+__pycache__/

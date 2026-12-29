@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotaxi friction in Austin</title>
+<meta name="description" content="Where robotaxis cause trouble on Austin streets, from the city's own incident log.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robotaxi friction in Austin">
+<meta property="og:description" content="Blocked lanes, near misses, and ignored police signals, as reported to the city.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface)"/><rect width="1.6" height="5" fill="var(--ink)"/></pattern></defs></svg>
+<nav aria-label="Sections"><div><a class="home" href="#top">Robotaxi friction, Austin</a><a href="#trend">Trend</a><a href="#rates">Rates</a><a href="#problems">Problems</a><a href="#where">Map</a><a href="#method">Method</a></div></nav>
+<main id="top">
+  <header>
+    <h1>Robotaxi friction in Austin</h1>
+    <p class="lede">Blocked lanes, near misses, and ignored police signals, as reported to the city.</p>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <figure class="hero">
+    <div id="skyline" tabindex="0" role="application" aria-label="Austin skyline. Each lit window is one report. Use the left and right arrow keys to move between reports and Enter to read one."></div>
+    <figcaption class="sub">Each lit window is one report, oldest on the left. Click one to read it.</figcaption>
+  </figure>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <label>Company <select id="f-c"></select></label>
+    <label>Reported by <select id="f-r"></select></label>
+    <label>City category <select id="f-i"></select></label>
+    <label>Incident type <select id="f-k"></select></label>
+    <button id="reset" type="button" hidden>Clear filters</button>
+  </div>
+
+  <section class="tiles" id="tiles" aria-live="polite"></section>
+
+  <section class="card" id="trend">
+    <h2>Reports by quarter</h2>
+    <p class="sub">Reports are not a crash rate. More cars, or more people who know where to complain, also raise the count.</p>
+    <div class="legend" id="legend"></div>
+    <div id="chart-q" class="plot"></div>
+    <details><summary>View as table</summary><div class="scroll" id="table-q"></div></details>
+  </section>
+
+  <section class="card" id="rates">
+    <h2>Reports per million miles</h2>
+    <p class="sub" id="rate-sub"></p>
+    <div id="rate-compare"></div>
+    <p class="sub" id="rate-verdict"></p>
+    <h3>Waymo's rate over time</h3>
+    <p class="sub">Reports to the city for every million miles driven in Austin with no one at the wheel</p>
+    <div id="chart-w" class="plot"></div>
+    <details><summary>View as table</summary><div class="scroll" id="table-w"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>Fleet sizes</h2>
+    <p class="sub">No official count of cars in Austin exists for every company, so these come from different sources and dates.</p>
+    <div class="scroll" id="table-f"></div>
+    <p class="sub" id="fleet-note"></p>
+    <h3>Authorized across Texas</h3>
+    <p class="sub">The state's own count. It covers all of Texas and includes cars not yet carrying riders, so it is not used for Austin rates.</p>
+    <div class="scroll" id="table-t"></div>
+  </section>
+
+  <div class="two" id="problems">
+    <div class="stack">
+      <section class="card"><h2>What went wrong</h2><p class="sub">The city's own categories. Select a bar to read the reports.</p><div id="bars-i"></div></section>
+      <section class="card"><h2>Who reported it</h2><p class="sub">Officials and residents notice different things.</p><div id="bars-r"></div></section>
+    </div>
+    <section class="card"><h2>Incident types</h2><p class="sub">What each report describes, sorted for this site. Select a bar to read the reports.</p><div id="bars-k"></div></section>
+  </div>
+
+  <section class="card" id="where">
+    <h2>Where it happens</h2>
+    <p class="sub">Each circle is a block of about 500 meters. Exact addresses are left out because some are people's homes.</p>
+    <div id="map"></div>
+    <p class="sub" id="map-note"></p>
+  </section>
+
+  <section class="card" id="bus">
+    <h2>Stopped school buses</h2>
+    <p class="sub" id="bus-text"></p>
+    <div id="chart-b" class="plot"></div>
+  </section>
+
+  <section class="card notes" id="method">
+    <h2>How far to trust this</h2>
+    <dl id="notes"></dl>
+  </section>
+
+  <footer>
+    <p>Incidents: <a href="https://www.austintexas.gov/transportation-public-works/autonomous-vehicles">City of Austin Transportation and Public Works</a>, public incident view. Miles: <a href="https://waymo.com/safety/impact/">Waymo</a> and <a href="https://www.tesla.com/robotaxi/safety">Tesla</a>. State fleet: <a href="https://www.txdmv.gov/AVprogram">Texas DMV</a>. The city makes no warranty of accuracy or completeness. This site is independent and not affiliated with the city or any operator.</p>
+  </footer>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-head">
+    <div><h2 id="panel-title"></h2><p class="sub" id="panel-count" aria-live="polite"></p><p class="sub" id="panel-filters"></p></div>
+    <button id="panel-close" type="button">Close</button>
+    <label><span id="panel-pick-label"></span><select id="panel-pick"></select></label>
+  </div>
+  <ol id="panel-list"></ol>
+</dialog>
+<div id="tip" role="status" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data.js"></script>
+<script src="exposure.js"></script>
+<script src="skyline-windows.js"></script>
+<script src="skyline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Austin Robotaxi Friction Tracker
 
-Robotaxi incidents reported to the City of Austin, in black and white: https://austin-robotaxi-friction.vercel.app
+Robotaxi incidents reported to the City of Austin: https://austin-robotaxi-friction.vercel.app
 
 This repository leaves out `snapshots/`, `to_review.json` and `reviews.json` because they contain private details from the city's log. The site itself runs without them; `update_data.py` needs `reviews.json`.
 

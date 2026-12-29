@@ -12,8 +12,8 @@
   },
   "austinFleet": {
     "period": {"name": "October to December 2026", "from": "2026-10-01", "to": "2026-12-31"},
-    "Waymo": {"low": 300, "high": 300, "text": "300", "asOf": "April 2026",
-              "label": "Axios Austin", "source": "https://www.axios.com/local/austin/2026/04/28/waymo-austin-future-freeway"},
+    "Waymo": {"low": 300, "high": 300, "text": "more than 300", "minimum": true, "asOf": "December 2026",
+              "label": "Robotaxi Tracker", "source": "https://robotaxitracker.com/cities/austin"},
     "Tesla": {"low": 743, "high": 1594, "text": "743 to 1,594", "asOf": "Nov to Dec 2026",
               "label": "Robotaxi Tracker", "source": "https://robotaxitracker.com/cities/austin"}
   },

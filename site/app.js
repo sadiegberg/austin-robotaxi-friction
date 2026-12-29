@@ -168,12 +168,12 @@ function rates(rows) { // rows are filtered by reporter and problem, never by co
   const F = X.austinFleet, P = F.period;
   grid($("table-f"), ["Company","Cars in Austin","Reports per 100 cars",`Reports, ${P.name}`,"Fleet count from","Source"], ["Waymo","Tesla"].map(c => {
     const f = F[c], k = rows.filter(r => r.c === c && r.d >= P.from && r.d <= P.to).length, hi = (k / f.low * 100).toFixed(1), lo = (k / f.high * 100).toFixed(1);
-    return [c, f.text, lo === hi ? hi : `${lo} to ${hi}`, k, f.asOf, el("a", { href:f.source, textContent:f.label })];
+    return [c, f.text, f.minimum && k ? `under ${hi}` : lo === hi ? hi : `${lo} to ${hi}`, k, f.asOf, el("a", { href:f.source, textContent:f.label })];
   }));
 }
 
 function fleets() {
-  $("fleet-note").textContent = "Tesla's Austin fleet more than doubled within the period, so its figure is a span. Robotaxi Tracker takes that count from Tesla's own vehicle lookup. Cars are a rougher yardstick than miles, because a parked car and a busy one count the same. Reporter and problem filters apply; the company filter does not.";
+  $("fleet-note").textContent = "Tesla's Austin fleet more than doubled within the period, so its figure is a span. Robotaxi Tracker takes that count from Tesla's own vehicle lookup, and Waymo's minimum from a Waymo fact sheet. Cars are a rougher yardstick than miles, because a parked car and a busy one count the same. Reporter and problem filters apply; the company filter does not.";
   const T = X.texasFleet, short = s => day(s).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric", timeZone:"UTC" });
   grid($("table-t"), ["Company", ...T.dates.map(short)], ["Tesla","Waymo","Avride","Zoox"].map(c => [c, ...T[c].map(v => v.toLocaleString("en-US"))]));
 }
